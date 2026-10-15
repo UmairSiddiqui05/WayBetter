@@ -140,8 +140,10 @@ hard-coded (an unconfirmed business falls back to the town it's in).
    the time, home time and toll payment are labelled as defaults because I didn't say them."*
    Point at the note under the card: *"Code then checks the model's answer against my actual
    words and drops anything I didn't say."* Click **Show options**. *"Nothing runs until I
-   confirm. Now it's the normal comparison: Metropark is cheapest at $29.40, and driving shows
-   parking as unknown, because we don't have a sourced garage price near the Javits Center."*
+   confirm. Now it's the normal comparison: Metropark is cheapest at $29.40. Driving is $112.30
+   one way, $81.75 of it a garage near the Javits Center, from a quote I checked myself. Its
+   day total still says unknown, because the drive home crosses a Turnpike pair that isn't in
+   the toll data yet, and the app won't pass off a partial sum as a total."*
    If anything's wrong, click **Change** next to that row; it jumps to the field to fix.
 
 9. **Priorities, filters, side by side (D-21).** Click the **Cleanest** tab. *"Princeton
@@ -227,11 +229,20 @@ After **Show options** (Cheapest tab):
 | Park at Princeton Jct. | 7:47 → 8:52 | 125 min | $38.03 | $64.09 | $1,071.71 |
 | Park at Hamilton | 8:36 → 9:39 | 172 min | $40.41 | $67.85 | $1,153.62 |
 | Park at Secaucus | 8:16 → 8:28 | 101 min | $45.46 | unknown | unknown |
-| Drive all the way *(Fastest)* | — | 63 min | $30.55 + unknown parking | unknown | unknown |
+| Drive all the way *(Fastest)* | — | 63 min | $112.30 | unknown | unknown |
 
-Javits has no sourced garage price, so driving's total excludes parking and ranks after the
-complete totals. Secaucus's trip home crosses a Turnpike pair that isn't in the toll data
-(15X → 14-14C), so its day and month show unknown.
+Driving includes the Javits garage ($81.75 for 11 hours, added 2026-10-15). Its trip home and
+Secaucus's both cross a Turnpike pair that isn't in the toll data (15X → 14-14C), so their day
+and month show unknown, and both rank after the options whose costs are all known. Rechecked
+on Friday 10/16 with the dev server.
+
+**F. Princeton → Javits Center (fully priced, the strongest savings story).** One-way / day /
+month / saves per month: Metropark $30.60 / $51.20 / $898.92 / **$2,431.70** (best, cheapest;
+saves $108.67 a day, **$29,180.40 a year**) · Princeton Jct $35.11 / $58.20 / $949.00 /
+$2,381.62 · Hamilton $37.49 / $61.96 / $1,030.92 / $2,299.70 · Secaucus $56.04 / $81.42 /
+$1,637.83 / $1,692.79 · Drive $123.76 / **$159.87** / $3,330.62 (fastest, 78 min; garage
+$81.75, gas $17.96, tolls $54.16, congestion toll $6.00 a day). The park-and-ride options take
+the subway or walk from Penn, so driving also gets *Fewest transfers*.
 
 **E. Filters and your car (Scenario A, D-21).**
 - **Avoid tolls:** Metropark, Princeton Jct. and Hamilton remain. *Hidden by your filters (2)*:
@@ -295,6 +306,7 @@ Browser (Leaflet page) ──POST /trip/search──▶ FastAPI
 | Princeton Jct parking | West Windsor Parking Authority | scheduled |
 | Secaucus parking (~$30 / 12 h) | Human-entered from a search summary | estimated |
 | Midtown garage ($33.92) | Human-entered SpotHero quote (overnight window) | estimated |
+| Javits garage ($81.75, 11 h) | SpotHero quote, 520 W 38th St, 0.2 mi (**human-verified**) | estimated |
 | Gas $4.347/gal | EIA weekly, Central Atlantic | estimated |
 | 25.5 mpg | EPA Trends 2024 (27.2 minus 1.7 for EVs) | estimated |
 | CO₂ 8.887 kg per gallon of gasoline | EPA "Greenhouse Gas Emissions from a Typical Passenger Vehicle" | estimated |
@@ -316,8 +328,9 @@ Browser (Leaflet page) ──POST /trip/search──▶ FastAPI
   each preset, not a map test. Any other destination reports that toll as *unknown*.
 - **Parking availability isn't modeled.** The app knows the price but not whether the lot is
   full (Princeton Junction's permit waitlist is about 9 years).
-- **Two prices are estimates:** Secaucus and the Midtown garage. The garage quote is for an
-  overnight window, so the real daytime price is probably higher.
+- **Three parking prices are booking quotes, not posted rates:** Secaucus, the Midtown garage
+  and the Javits garage. The Midtown quote is for an overnight window, so its real daytime price
+  is probably higher (that is why Times Square parking looks cheaper than Javits).
 - **NJ TRANSIT data comes from the portal's *test* server**, because production access isn't
   provisioned yet. Switching is one line in `data/regions/nyc-metro.yaml`.
 - **Not yet human-spot-checked:** the rail fares, lot rates and Turnpike rates were read from
@@ -341,8 +354,9 @@ Browser (Leaflet page) ──POST /trip/search──▶ FastAPI
   Corridor station (Metropark), although Raritan has its own station on the Raritan Valley
   Line. That needs a second line and, for most trains, a transfer at Newark Penn, which is Phase 2
   (OpenTripPlanner).
-- **Javits Center facts that are unknown:** no sourced parking rate nearby, so driving's parking
-  shows *unknown*. Its location inside the congestion zone was human-confirmed.
+- **Javits Center parking** is one 11-hour garage quote ($81.75, 0.2 mi away; two others were
+  $87.00 for 11 hours and $43.50 for 8 hours). Its location inside the congestion zone was
+  human-confirmed.
 - "Arrive by …" in plain words is recognized but not planned. The page asks for a leave time.
 - **Avoid tolls can only hide, not reroute, in most cases.** The free routing server refuses
   "exclude tolls", so the server prices the alternative routes it offers and uses a $0 one when

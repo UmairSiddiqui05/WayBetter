@@ -208,6 +208,13 @@ The single source of truth for **what is done, what is in progress, and what com
 
 ## Work log (append-only, newest first)
 
+- **2026-10-15 — Claude (F-18): DEMO.md caught up with Javits parking.** Step 8's talk track,
+  §3 D (Raritan -> Javits: drive now $112.30 one way, day/month still unknown from the 15X ->
+  14-14C trip-home toll), new §3 F (Princeton -> Javits, fully priced: Metropark saves
+  $2,431.70/month), the sources table and two limitations. Numbers rerun on the dev server for
+  Friday 10/16. Noted for Umair: the :8000 demo server was started at 7:32 AM, before the Javits
+  commits, so it serves the old data until restarted. Files: DEMO.md, PROGRESS.md.
+
 - **2026-10-15 — Claude (F-10, N-02, D-09): Javits parking human-verified.** Umair checked
   the $81.75 11-hour quote; `javits-center` now has `human_verified: true` (status stays
   `estimated`: it is a quote, not a posted rate). The sources table shows it as human-verified.
