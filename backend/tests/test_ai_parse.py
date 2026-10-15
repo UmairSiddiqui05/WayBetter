@@ -337,4 +337,4 @@ def test_new_corridor_places_carry_sources_and_honest_unknowns(corridor: Corrido
     assert raritan.source and "ODbL" in raritan.source
     assert javits.source and "ODbL" in javits.source
     assert javits.in_congestion_relief_zone is True  # human-confirmed 2026-10-14
-    assert javits.parking_area is None  # unknown: no sourced garage rate
+    assert javits.parking_area == "javits-center"  # human-entered quote 2026-10-15

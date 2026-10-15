@@ -110,6 +110,10 @@ The single source of truth for **what is done, what is in progress, and what com
 - **Human spot-check: EPA CO₂ factors** (item 18 is not done until this happens): 8.887 kg/gal,
   0.133 and 0.093 kg per passenger-mile in `data/emissions/epa_emission_factors.yaml`, read from
   the EPA page and the 2025 Hub xlsx (Table 10). Set `human_verified: true` after checking.
+- **Human spot-check: Javits destination parking** ($43.50, `javits-center` in
+  `data/parking/manhattan_destination.yaml`): the quote covers 8 hours (7 AM - 3 PM), not the
+  ~11 hours the commute assumes, so it is probably low. Swap in a full weekday quote if you get
+  one; set `human_verified: true` after checking.
 - **best_parking sort** is in the contract enum but rejected by the server (422) until lot
   occupancy/confidence data exists; offering it now would rank on nothing.
 - **[Resolved 2026-10-15]** **Agency name in code (N-03):** `TripSearchService._disclaimers()` says "NJ TRANSIT's published
@@ -204,6 +208,19 @@ The single source of truth for **what is done, what is in progress, and what com
    item, Phase 0 checklist).
 
 ## Work log (append-only, newest first)
+
+- **2026-10-15 — Claude (F-10, F-13, N-02, N-09): Javits destination parking.** Javits had
+  `parking_area: null` on purpose (no sourced rate), so the drive option's total left parking out.
+  Umair supplied a reservation quote screenshot: 552 W 43rd St (560 W 43rd St) valet garage, 0.4 mi
+  from Javits, $43.50 for Thu 2026-10-15 7:00 AM - 3:00 PM (8 h, no in & out). Added area
+  `javits-center` (status `estimated`, `human_verified: false`, source spothero.com, retrieved
+  2026-10-15) and pointed the Javits place at it. No search found an official Javits garage rate;
+  third-party listings were not used. Files: `data/parking/manhattan_destination.yaml`,
+  `data/regions/nyc-metro-demo-corridor.yaml`, `backend/tests/test_ai_parse.py`. Verified: 304
+  tests pass; Princeton -> Javits on the dev server prices the drive at $121.62/day (parking
+  $43.50 estimated + gas $17.96 + tolls $54.16 + congestion $6.00), and every park-and-ride option
+  now shows its savings (Metropark $70.42/day). **Surprise:** the quote is 8 h, the commute
+  assumes ~11 h, so driving is probably understated (backlog spot-check item).
 
 - **2026-10-15 — Claude (D-22, human-approved audit steps 1–5):** (1) Rollback tag
   **`demo-safe-1015-audit`** on `0206176` (local, not pushed). (2) **Evening departures:** a

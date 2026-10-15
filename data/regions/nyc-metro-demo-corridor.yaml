@@ -71,9 +71,9 @@ destinations:
     # Human-confirmed 2026-10-14 (Umair): inside the zone. 11th Ave at W 34th-40th St is a local
     # street south of 60 St; the zone excludes only Route 9A (12th Ave), FDR Dr, Carey Tunnel links.
     in_congestion_relief_zone: true
-    # Unknown on purpose (human decision 2026-10-14): no sourced garage rate near Javits; the only
-    # area on file is a W 46th St garage ~1 mile away, and borrowing its price would be a guess.
-    parking_area: null
+    # Was unknown on purpose until a human-entered quote for a garage 0.4 mi away arrived
+    # (2026-10-15); see data/parking/manhattan_destination.yaml.
+    parking_area: javits-center
     source: >-
       OpenStreetMap: Jacob K. Javits Convention Center, 429 11th Ave, New York, NY,
       40.7584, -74.0022. © OpenStreetMap contributors, ODbL 1.0. Retrieved 2026-10-14.
