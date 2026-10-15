@@ -19,7 +19,7 @@ areas:
   - area_id: javits-center
     name: Javits Center area valet garage (520 W 38th St / 505 W 37th St), 11 hours
     status: estimated
-    human_verified: false
+    human_verified: true  # Umair, 2026-10-15
     daily_usd: 81.75
     source:
       url: https://spothero.com
