@@ -17,15 +17,16 @@ areas:
         for 12 hours, but for Oct 15 9:00 PM - Oct 16 9:00 AM (overnight). Weekday daytime
         rates are typically higher, so the drive-all-the-way cost is understated, not inflated.
   - area_id: javits-center
-    name: Javits Center area valet garage (552 W 43rd St / 560 W 43rd St), 8 hours
+    name: Javits Center area valet garage (520 W 38th St / 505 W 37th St), 11 hours
     status: estimated
     human_verified: false
-    daily_usd: 43.50
+    daily_usd: 81.75
     source:
       url: https://spothero.com
       retrieved: 2026-10-15
       notes: >
-        Human-entered 2026-10-15 from a reservation quote screenshot for this garage, about
-        0.4 mi (9 min walk) from the Javits Center: $43.50 total for Thu Oct 15 7:00 AM - 3:00 PM
-        (8 hours, no in & out). The commute assumes about 11 hours parked, so a full-day stay
-        likely costs more and the drive-all-the-way cost is understated, not inflated.
+        Human-entered 2026-10-15 from SpotHero reservation quote screenshots (Umair). Used: 520 W
+        38th St (505 W 37th St) valet, 0.2 mi from the Javits Center, $81.75 total for 11 hours,
+        the stay the commute assumes. Other quotes the same day: 606 W 30th St valet, 0.5 mi,
+        $87.00 for 11 hours; 552 W 43rd St (560 W 43rd St) valet, 0.4 mi, $43.50 for only
+        8 hours (7:00 AM - 3:00 PM, no in & out, 1 spot left), so not comparable.

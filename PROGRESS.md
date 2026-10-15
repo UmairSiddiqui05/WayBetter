@@ -110,10 +110,9 @@ The single source of truth for **what is done, what is in progress, and what com
 - **Human spot-check: EPA CO₂ factors** (item 18 is not done until this happens): 8.887 kg/gal,
   0.133 and 0.093 kg per passenger-mile in `data/emissions/epa_emission_factors.yaml`, read from
   the EPA page and the 2025 Hub xlsx (Table 10). Set `human_verified: true` after checking.
-- **Human spot-check: Javits destination parking** ($43.50, `javits-center` in
-  `data/parking/manhattan_destination.yaml`): the quote covers 8 hours (7 AM - 3 PM), not the
-  ~11 hours the commute assumes, so it is probably low. Swap in a full weekday quote if you get
-  one; set `human_verified: true` after checking.
+- **Human spot-check: Javits destination parking** ($81.75, `javits-center` in
+  `data/parking/manhattan_destination.yaml`): an 11-hour SpotHero quote for 520 W 38th St, the
+  closest of three garages quoted. Set `human_verified: true` after checking.
 - **best_parking sort** is in the contract enum but rejected by the server (422) until lot
   occupancy/confidence data exists; offering it now would rank on nothing.
 - **[Resolved 2026-10-15]** **Agency name in code (N-03):** `TripSearchService._disclaimers()` says "NJ TRANSIT's published
@@ -208,6 +207,15 @@ The single source of truth for **what is done, what is in progress, and what com
    item, Phase 0 checklist).
 
 ## Work log (append-only, newest first)
+
+- **2026-10-15 — Claude (F-10, F-13, N-02): Javits parking moved to an 11-hour quote.** Umair
+  confirmed the source is SpotHero and shared two more quotes, both for 11 hours (the stay the
+  commute assumes): 520 W 38th St (505 W 37th St) valet, 0.2 mi, $81.75; 606 W 30th St valet,
+  0.5 mi, $87.00. The earlier $43.50 was an 8-hour quote (1 spot left), so it understated a
+  full day. `javits-center` now uses $81.75 (the closest garage with an 11-hour quote), and the
+  note lists all three. Files: `data/parking/manhattan_destination.yaml`, PROGRESS.md. Verified:
+  304 tests pass; Princeton -> Javits on the dev server prices the drive at $159.87/day (parking
+  $81.75 estimated), Metropark saves $108.67/day.
 
 - **2026-10-15 — Claude (F-10, F-13, N-02, N-09): Javits destination parking.** Javits had
   `parking_area: null` on purpose (no sourced rate), so the drive option's total left parking out.
